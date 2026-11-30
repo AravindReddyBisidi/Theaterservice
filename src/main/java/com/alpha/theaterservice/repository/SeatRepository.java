@@ -13,7 +13,7 @@ public interface SeatRepository extends JpaRepository<Seats, Integer> {
 
  public 	List<Seats>  findByShow_IdAndStatus(long showid, String status);
 
- public Optional<List<Seats>> findByShow_Id(long showid);
+ public List<Seats> findByShow_Id(long showid);
 
 
 

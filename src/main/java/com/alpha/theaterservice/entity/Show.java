@@ -36,6 +36,9 @@ public class Show {
 
     private LocalTime showTime;
     
+    @Column(name = "status")
+    private String status;
+    
     
     @Column(name = "capacityseats")
     private int capacitySeats;
@@ -67,7 +70,7 @@ public class Show {
 
     public Show(long id, String title, String description, double duration, String language, int screenno,
 			LocalDate showDate, LocalTime showTime, int capacitySeats, Movie movie, Theater theater,
-			List<Seats> seats) {
+			List<Seats> seats,String status) {
 		super();
 		this.id = id;
 		this.title = title;
@@ -81,6 +84,7 @@ public class Show {
 		this.movie = movie;
 		this.theater = theater;
 		this.seats = seats;
+		this.status=status;
 	}
 
 	public String getTitle() {
@@ -173,6 +177,14 @@ public class Show {
 
 	public void setId(long id) {
 		this.id = id;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
 	}
 
 	

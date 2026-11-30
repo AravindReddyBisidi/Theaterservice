@@ -13,8 +13,7 @@ public class TheaterserviceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(TheaterserviceApplication.class, args);
 	}
-	
-	
+//---------------------------------------------------------------------------------------------------------------
 	@Bean
 	public RedisTemplate<String, String> redisTemplate(
 	        RedisConnectionFactory connectionFactory) {

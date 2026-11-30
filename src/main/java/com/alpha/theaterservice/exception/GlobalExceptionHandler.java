@@ -92,4 +92,12 @@ public class GlobalExceptionHandler {
 		responseStructure.setData(null);
 		return responseStructure;
 	}
+	@ExceptionHandler(ShowNotFoundException.class)
+	public ResponseStructure<String> handlerShowNotFoundException() {
+		ResponseStructure<String> responseStructure=new ResponseStructure<String>();
+		responseStructure.setStatuscode(HttpStatus.NOT_FOUND.value());
+		responseStructure.setMessage("show Not Found");
+		responseStructure.setData(null);
+		return responseStructure;
+	}
 }

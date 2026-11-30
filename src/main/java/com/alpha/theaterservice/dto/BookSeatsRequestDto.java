@@ -4,11 +4,23 @@ import java.util.List;
 
 public class BookSeatsRequestDto {
 
+	private long theaterid;
     private long customerId;
     private long showId;
     private List<Integer> seatIds;
+    
+    
+    
 
-    public long getCustomerId() {
+    public long getTheaterid() {
+		return theaterid;
+	}
+
+	public void setTheaterid(long theaterid) {
+		this.theaterid = theaterid;
+	}
+
+	public long getCustomerId() {
         return customerId;
     }
 

@@ -17,9 +17,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.alpha.theaterservice.dto.CreateTheaterDto;
 import com.alpha.theaterservice.dto.ResponseStructure;
+import com.alpha.theaterservice.dto.SeatLayoutDto;
 import com.alpha.theaterservice.dto.UpdateShowDto;
 import com.alpha.theaterservice.dto.UpdateTheaterDto;
 import com.alpha.theaterservice.entity.Movie;
+import com.alpha.theaterservice.entity.Seats;
 import com.alpha.theaterservice.entity.Show;
 import com.alpha.theaterservice.entity.Theater;
 import com.alpha.theaterservice.service.TheaterService;
@@ -99,9 +101,39 @@ public class TheaterController {
   public ResponseStructure<List<Show>> findByScreenno(@RequestParam long theaterid,int screenno ) {
 	return theaterservice.findByScreenno(theaterid,screenno);  
   }
-
+//-----------------------------------------------------------------------------------
 	@GetMapping("/theater/show/getshowdetails")
 	public ResponseStructure<Show> getShowDetails(@RequestParam long theaterid,@RequestParam long showid) {
 		return  theaterservice.getShowDetails(theaterid,showid);
 	}
+//----------------------------------------------------------------------------------------------------
+	@GetMapping("/theater/show/getAllShows")
+	public ResponseStructure<List<Show>> getAllShows(@RequestParam long theaterId) {
+
+	    return theaterservice.getAllShows(theaterId);
+	}
+//------------------------------------------------------------------------------------------------
+	@PatchMapping("/theater/show/updateStatus")
+	public ResponseStructure<Show> updateShowStatus(@RequestParam long showId,@RequestParam String status) {
+
+	    return theaterservice.updateShowStatus(showId, status);
+	}
+//----------------------------------------------------------------------------------
+	@GetMapping("/theater/show/seatLayout")
+	public ResponseStructure<List<SeatLayoutDto>> getSeatLayout(@RequestParam long showId) {
+
+	    return theaterservice.getSeatLayout(showId);
+	}
+//-------------------------------------------------------------------------------------------------
+	@GetMapping("/theatre/show/bookedseats")
+	public ResponseStructure<List<Seats>> bookedSeats(@RequestParam  long showid) {
+	return	theaterservice.bookedSeats(showid);
+	}
+//----------------------------------------------------------------------------------
+	@GetMapping("/theater/show/seatsstatus")
+	public ResponseStructure<List<Seats>> seatsStatus(@RequestParam  long showid) {
+	return	theaterservice.seatsStatus(showid);
+	}
+//----------------------------------------------------------------------------------------
+	
 }

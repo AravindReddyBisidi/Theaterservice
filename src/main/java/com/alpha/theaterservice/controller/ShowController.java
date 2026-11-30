@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.alpha.theaterservice.dto.BookSeatsRequestDto;
+import com.alpha.theaterservice.dto.ConfirmShowDto;
 import com.alpha.theaterservice.dto.CreateMovieDto;
 import com.alpha.theaterservice.dto.CreateShowDto;
 import com.alpha.theaterservice.dto.ResponseStructure;
@@ -42,5 +43,9 @@ public class ShowController {
 		return showservice.bookseats(bookSeatsRequestDto);
 	}
 //--------------------------------------------------------------------------------------------------
-	
+	@PostMapping("/confirmshowdetails")
+	public ResponseStructure<ConfirmShowDto> confirmShowDetails(@RequestBody BookSeatsRequestDto bookSeatsRequestDto) {
+	    return showservice.confirmShowDetails(bookSeatsRequestDto);
+	}
+//-----------------------------------------------------------------------------------------------------
 }

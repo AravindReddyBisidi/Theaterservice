@@ -1,7 +1,7 @@
 package com.alpha.theaterservice.service;
 
 
-import java.security.Key;
+
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.alpha.theaterservice.dto.BookSeatsRequestDto;
+import com.alpha.theaterservice.dto.ConfirmShowDto;
 import com.alpha.theaterservice.dto.CreateMovieDto;
 import com.alpha.theaterservice.dto.CreateShowDto;
 import com.alpha.theaterservice.dto.ResponseStructure;
@@ -195,6 +196,58 @@ public ResponseStructure<List<SeatResponseDto>> bookseats(BookSeatsRequestDto bo
     responseStructure.setData(responseList);
     return responseStructure;
 }
-
+//------------------------------------------------------------------------------------------------------------
+public ResponseStructure<ConfirmShowDto> confirmShowDetails(BookSeatsRequestDto bookSeatsRequestDto) {
+    // 1. Find show
+    Show getshow = showrepository.findById(bookSeatsRequestDto.getShowId()).orElseThrow(() -> new ShowNotFoundByIdException());
+    // 2. Find selected seats
+    List<Seats> seats = seatRepository.findByShow_IdAndIdIn(bookSeatsRequestDto.getShowId(),bookSeatsRequestDto.getSeatIds());
+    if (seats.size() != bookSeatsRequestDto.getSeatIds().size()) {
+        throw new SeatsNotFoundException();
+    }
+    // 3. Verify Redis locks and calculate total price
+    double totalPrice = 0;
+    for (Seats seat : seats) {
+        String key = "lockseat:" + bookSeatsRequestDto.getShowId()+ ":" + seat.getSeatno();
+        String lockedCustomer = redisTemplate.opsForValue().get(key);
+        
+        if (lockedCustomer == null ||!lockedCustomer.equals(String.valueOf(bookSeatsRequestDto.getCustomerId()))) {
+            throw new SeatsAlreadyBookedException();
+        }
+        totalPrice += seat.getPrice();
+    }
+    // 4. Prepare confirmation DTO
+    ConfirmShowDto dto = new ConfirmShowDto();
+    dto.setShowId(getshow.getId());
+    dto.setMovieName(getshow.getMovie().getTitle());
+    dto.setTheaterName(getshow.getTheater().getName());
+    dto.setShowDate(getshow.getShowDate());
+    dto.setShowTime(getshow.getShowTime());
+    dto.setLanguage(getshow.getLanguage());
+    dto.setScreenNo(getshow.getScreenno());
+    dto.setNumberOfSeats(seats.size());
+    dto.setTotalTicketPrice(totalPrice);
+    // 5. Convert Seats to SeatResponseDto
+    List<SeatResponseDto> selectedSeats = new ArrayList<>();
+    for (Seats seat : seats) {
+        SeatResponseDto seatDto = new SeatResponseDto();
+        seatDto.setId(seat.getId());
+        seatDto.setSeatno(seat.getSeatno());
+        seatDto.setCategory(seat.getCategory());
+        seatDto.setPrice(seat.getPrice());
+        seatDto.setStatus("FREEZE");
+        
+        selectedSeats.add(seatDto);
+    }
+    dto.setSelectedSeats(selectedSeats);
+    // 6. Prepare response
+    ResponseStructure<ConfirmShowDto> response = new ResponseStructure<>();
+    response.setStatuscode(HttpStatus.OK.value());
+    response.setMessage("Ticket details fetched successfully");
+    response.setData(dto);
+    return response;
+}
 
 }
+
+
