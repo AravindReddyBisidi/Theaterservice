@@ -1,7 +1,13 @@
 package com.alpha.theaterservice.exception;
 
+import java.util.HashMap;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -98,6 +104,24 @@ public class GlobalExceptionHandler {
 		responseStructure.setStatuscode(HttpStatus.NOT_FOUND.value());
 		responseStructure.setMessage("show Not Found");
 		responseStructure.setData(null);
+		return responseStructure;
+	}
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	public ResponseStructure<HashMap<String, String>> handlerMethodArgumentNotValidException(MethodArgumentNotValidException exception){
+		
+		ResponseStructure<HashMap<String, String>> responseStructure=new ResponseStructure<HashMap<String,String>>();
+		responseStructure.setStatuscode(HttpStatus.BAD_REQUEST.value());
+		responseStructure.setMessage("DATA VALIDATION FAILED ,ERROR COUNT: "+exception.getErrorCount());
+		
+		HashMap<String, String> hashMapdata=new HashMap<String, String>();
+		List<ObjectError> objectErrors=exception.getAllErrors();
+		for(ObjectError objecterror:objectErrors) {
+			
+			FieldError filedError=(FieldError) objecterror;
+			
+			hashMapdata.put(filedError.getField(), objecterror.getDefaultMessage());
+		}
+		responseStructure.setData(hashMapdata);
 		return responseStructure;
 	}
 }

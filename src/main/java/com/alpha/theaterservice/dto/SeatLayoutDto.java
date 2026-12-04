@@ -1,12 +1,25 @@
 package com.alpha.theaterservice.dto;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
 public class SeatLayoutDto {
 
-    private int seatId;
-    private String seatNo;
-    private String category;
-    private double price;
-    private String status;
+	 @Positive(message = "Seat ID must be greater than zero")
+	    private int seatId;
+
+	    @NotBlank(message = "Seat number is required")
+	    private String seatNo;
+
+	    @NotBlank(message = "Seat category is required")
+	    private String category;
+
+	    @DecimalMin(value = "0.0", message = "Seat price cannot be negative")
+	    private double price;
+
+	    @NotBlank(message = "Seat status is required")
+	    private String status;
     
  // Generate getters and setters
     

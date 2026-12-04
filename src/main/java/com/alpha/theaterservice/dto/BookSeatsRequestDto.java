@@ -2,11 +2,19 @@ package com.alpha.theaterservice.dto;
 
 import java.util.List;
 
-public class BookSeatsRequestDto {
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
+public class BookSeatsRequestDto {
+	 @Positive(message = "Theater ID must be greater than zero")
 	private long theaterid;
+	 @Positive(message = "Customer ID must be greater than zero")
     private long customerId;
+	 @Positive(message = "Show ID must be greater than zero")
     private long showId;
+	 @NotNull(message = "Seat IDs are required")
+	    @NotEmpty(message = "Please select at least one seat")
     private List<Integer> seatIds;
     
     

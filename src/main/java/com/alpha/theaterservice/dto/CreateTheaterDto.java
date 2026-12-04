@@ -1,20 +1,30 @@
 package com.alpha.theaterservice.dto;
 
+//import org.hibernate.validator.constraints.Length;
+
 import com.alpha.theaterservice.entity.Address;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+//import jakarta.validation.constraints.Pattern;
+
 public class CreateTheaterDto {
-
+	@NotNull(message = "theater is should be required")
     private String name;
-
+    @NotNull
     private String description;
-
-    private long contact;
+    @NotNull(message = "Contact number is required")
+    @Min(value = 6000000000L, message = "Contact number must start with 6-9 and contain 10 digits")
+    @Max(value = 9999999999L, message = "Contact number must contain 10 digits")
+    private long contact; 
     private String city;
-
+@Email(message = "@gmail.com is missing")
     private String mail;
-
+@NotNull
     private int totalScreen;
-
+@NotNull
     private Address address;
 
 	public CreateTheaterDto(String name, String description, long contact, String city, String mail, int totalScreen,

@@ -26,6 +26,8 @@ import com.alpha.theaterservice.entity.Show;
 import com.alpha.theaterservice.entity.Theater;
 import com.alpha.theaterservice.service.TheaterService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class TheaterController {
 	
@@ -33,7 +35,7 @@ public class TheaterController {
 	TheaterService theaterservice;
 //-----------------------------------------------------------------------------------------------
 	@PostMapping("/theater/createaccount")
-	public ResponseEntity<ResponseStructure<Theater>> createTheaterAccount(@RequestBody CreateTheaterDto createTheaterDto) {
+	public ResponseEntity<ResponseStructure<Theater>> createTheaterAccount( @RequestBody @Valid CreateTheaterDto createTheaterDto) {
 		
 		return theaterservice.createTheaterAccount(createTheaterDto);
 	}
@@ -61,7 +63,7 @@ public class TheaterController {
 	}
 //--------------------------------------------------------------------------------------------	
 	@PatchMapping("/theater/updateshow")
-	public ResponseEntity<ResponseStructure<Show>> updateShow(@RequestBody UpdateShowDto updateShowDto) {
+	public ResponseEntity<ResponseStructure<Show>> updateShow(@RequestBody @Valid UpdateShowDto updateShowDto) {
 		return theaterservice.updateShow(updateShowDto);
 	}
 //---------------------------------------------------------------------------------------------------	
@@ -77,7 +79,7 @@ public class TheaterController {
 	} 
  
 	@PutMapping("/theater/updateaccount")
-	public ResponseStructure<Theater> updateTheaterAccount(@RequestParam long id,@RequestBody UpdateTheaterDto updateTheaterDto) {
+	public ResponseStructure<Theater> updateTheaterAccount(@RequestParam long id,@RequestBody @Valid UpdateTheaterDto updateTheaterDto) {
 		return theaterservice.updateTheaterAccount(id,updateTheaterDto);
 	}
 //----------------------------------------------------------------------------------------------------

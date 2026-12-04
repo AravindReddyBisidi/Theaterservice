@@ -21,6 +21,8 @@ import com.alpha.theaterservice.entity.Seats;
 import com.alpha.theaterservice.entity.Show;
 import com.alpha.theaterservice.service.ShowService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class ShowController {
 	
@@ -28,7 +30,7 @@ public class ShowController {
 	ShowService showservice;
 //-------------------------------------------------------------------------------
 	@PostMapping("/createshow")
-	public Object createShow(@RequestBody CreateShowDto createShowDto,@RequestParam long theatreid) {
+	public Object createShow(@RequestBody @Valid CreateShowDto  createShowDto,@RequestParam long theatreid) {
 		System.out.println(createShowDto);
 		return showservice. createshow(createShowDto,theatreid);
 	}
@@ -39,13 +41,13 @@ public class ShowController {
 	}
 //-------------------------------------------------------------------------------------------
 	@PostMapping("/bookseat")
-	public ResponseStructure<List<SeatResponseDto>> bookseats(@RequestBody BookSeatsRequestDto bookSeatsRequestDto) {
+	public ResponseStructure<List<SeatResponseDto>> bookseats(@RequestBody @Valid BookSeatsRequestDto bookSeatsRequestDto) {
 		return showservice.bookseats(bookSeatsRequestDto);
 	}
 //--------------------------------------------------------------------------------------------------
 	@PostMapping("/confirmshowdetails")
-	public ResponseStructure<ConfirmShowDto> confirmShowDetails(@RequestBody BookSeatsRequestDto bookSeatsRequestDto) {
-	    return showservice.confirmShowDetails(bookSeatsRequestDto);
+	public ResponseStructure<ConfirmShowDto> confirmShowDetails(@RequestBody @Valid BookSeatsRequestDto bookSeatsRequestDto) {
+	    return showservice.confirmShowDetails(bookSeatsRequestDto); 
 	}
 //-----------------------------------------------------------------------------------------------------
 }

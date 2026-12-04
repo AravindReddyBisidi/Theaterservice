@@ -3,29 +3,41 @@ package com.alpha.theaterservice.dto;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class CreateShowDto {
 
+	@NotBlank(message = "Movie title is required")
     private String title;
 
+    @NotBlank(message = "Description is required")
     private String description;
 
+    @Positive(message = "Movie duration must be greater than zero")
     private double duration;
 
+    @NotBlank(message = "Language is required")
     private String language;
 
+    @Min(value = 1, message = "Screen number must be at least 1")
     private int screenno;
 
+    @NotNull(message = "Show date is required")
+    @FutureOrPresent(message = "Show date cannot be in the past")
     private LocalDate showDate;
 
+    @NotNull(message = "Show time is required")
     private LocalTime showTime;
 
+    @Positive(message = "Movie ID must be greater than zero")
     private long movieId;
 
-//    private long theaterId;
-    
+    @Min(value = 1, message = "Capacity must be at least 1")
     private int capacitySeats;
-    
-
 
     public CreateShowDto(String title, String description, double duration, String language, int screenno,
 			LocalDate showDate, LocalTime showTime, long movieId,int capacitySeats) {

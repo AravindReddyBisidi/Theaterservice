@@ -1,13 +1,29 @@
 package com.alpha.theaterservice.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class UpdateMovieDto {
 	
-	    private String title;
-	    private String newtitle;
-	    private String description;
-	    private String caste;
-	    private Double duration;
-	    private String language;
+	@NotBlank(message = "Existing movie title is required")
+    private String title;
+
+    @NotBlank(message = "New movie title is required")
+    private String newtitle;
+
+    @NotBlank(message = "Movie description is required")
+    private String description;
+
+    @NotBlank(message = "Movie cast is required")
+    private String caste;
+
+    @NotNull(message = "Movie duration is required")
+    @Positive(message = "Movie duration must be greater than zero")
+    private Double duration;
+
+    @NotBlank(message = "Movie language is required")
+    private String language;
 		public UpdateMovieDto( String title, String description, String caste, Double duration,
 				String language,String newtitle) {
 			super();

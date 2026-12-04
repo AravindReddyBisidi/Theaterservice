@@ -3,15 +3,25 @@ package com.alpha.theaterservice.dto;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class UpdateShowDto {
 
-    private long id;
+	 @Positive(message = "Show ID must be greater than zero")
+	    private long id;
 
-    private LocalDate showDate;
+	    @NotNull(message = "Show date is required")
+	    @FutureOrPresent(message = "Show date cannot be in the past")
+	    private LocalDate showDate;
 
-    private LocalTime showTime;
+	    @NotNull(message = "Show time is required")
+	    private LocalTime showTime;
 
-    private int screenno;
+	    @Min(value = 1, message = "Screen number must be at least 1")
+	    private int screenno;
     
     
     

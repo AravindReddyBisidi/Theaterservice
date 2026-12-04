@@ -20,6 +20,8 @@ import com.alpha.theaterservice.dto.UpdateShowDto;
 import com.alpha.theaterservice.entity.Movie;
 import com.alpha.theaterservice.service.MovieService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class MovieController {
 	
@@ -27,7 +29,7 @@ public class MovieController {
 	MovieService movieservice;
 
 	@PostMapping("/admin/movie/createmovie")
-	public ResponseEntity<ResponseStructure<Movie>> createMovie(@RequestBody CreateMovieDto createmoviedto) {
+	public ResponseEntity<ResponseStructure<Movie>> createMovie(@RequestBody @Valid CreateMovieDto createmoviedto) {
 		return movieservice.createMovie(createmoviedto);
 	}
 	
@@ -50,7 +52,7 @@ public class MovieController {
 		
 	}
 	@PutMapping("/movie/update")
-	public ResponseStructure<Movie> updateMovie(@RequestBody UpdateMovieDto updateMovieDto ) {
+	public ResponseStructure<Movie> updateMovie(@RequestBody @Valid UpdateMovieDto updateMovieDto ) {
 		return movieservice.updateMovie(updateMovieDto);
 	}
 	

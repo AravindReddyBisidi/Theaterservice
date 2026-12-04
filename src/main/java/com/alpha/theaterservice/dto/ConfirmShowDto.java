@@ -4,19 +4,51 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class ConfirmShowDto {
 
-    private long showId;
-    private String movieName;
-    private String theaterName;
-    private LocalDate showDate;
-    private LocalTime showTime;
-    private String language;
-    private int screenNo;
-    
-    private List<SeatResponseDto> selectedSeats;
-    private int numberOfSeats;
-    private double totalTicketPrice;
+	@NotNull(message = "Show ID is required")
+	@Positive(message = "Show ID must be greater than zero")
+	private Long showId;
+
+	@NotBlank(message = "Movie name is required")
+	private String movieName;
+
+	@NotBlank(message = "Theater name is required")
+	private String theaterName;
+
+	@NotNull(message = "Show date is required")
+	@FutureOrPresent(message = "Show date cannot be in the past")
+	private LocalDate showDate;
+
+	@NotNull(message = "Show time is required")
+	private LocalTime showTime;
+
+	@NotBlank(message = "Language is required")
+	private String language;
+
+	@Min(value = 1, message = "Screen number must be at least 1")
+	private int screenNo;
+
+	@NotNull(message = "Selected seats are required")
+	@NotEmpty(message = "Please select at least one seat")
+	@Valid
+	private List<SeatResponseDto> selectedSeats;
+
+	@Min(value = 1, message = "Number of seats must be at least 1")
+	private int numberOfSeats;
+
+	@DecimalMin(value = "0.0", inclusive = false,
+	        message = "Total ticket price must be greater than zero")
+	private double totalTicketPrice;
     
  // Generate getters and setters
     
